@@ -1,0 +1,4 @@
+- insert:
+    - id: fork-graph
+      name: '@local/fork-graph'
+      config: {}
