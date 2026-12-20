@@ -1,55 +1,57 @@
 # Fork graph
 
-One plugin, three contributions, all browser-side except the fork itself.
+Fork a conversation from selected text and see all its branches as a mind map.
+
+![Fork graph above a conversation](docs/preview.webp)
 
 ## What it does
 
-- **Band** (`conversation.hero.frame`, hoc): a pinned mind map above the transcript.
-  The root sits in the left column, each fork in the next column, and parent→child
-  connections are cubic bezier curves in an SVG layer behind the pills. Leaves take
-  consecutive rows and a parent sits at the midpoint of its children. Clicking a pill
-  opens that Session.
-- **Selection bubble** (`conversation.chat.text-interaction`, key `quote`, priority
-  -1): the shipped Quote action plus a Fork row.
-- **Anchor link** (`conversation.user.text.node`, key `forkAnchor` plus a
-  `uiConversation.userText` rule): user-message text matching a fork title renders as
-  a link that opens that child.
-- **Draft pickup** (`conversation.composer.dock`, headless list entry): fills the
-  child composer with the selected text after a fork.
+**Fork from selected text.** Select text in a conversation and choose **Fork** in the
+bubble that appears. A new session opens with:
 
-## Where the graph lives
+- the selected text as its title,
+- the same text prefilled in its input box, ready to continue,
+- and a link back in the original conversation: the text you forked from turns into a
+  link that jumps to the fork.
 
-In the Host, not the browser. Forking calls `ctx.sessions.fork({ origin: 'side' })`,
-so the Host records `parentSession` on the child; the child's durable title is the
-selected text. The band rebuilds the tree from `SessionSummary.parentId` over
-side-origin sessions, and the anchor rule indexes those titles.
+**See the tree.** A mind map stays pinned above the conversation. The current session
+is the root, every fork made with this plugin is a node, and clicking a node opens that
+session. The current node is highlighted.
 
-That makes the graph survive reload, restart, and another device on the same Harness,
-with no model call and no repository change. Only the pending draft is
-`localStorage` (transient browser state).
+**Shape the view.**
 
-## Limits
+- Hover a node to reveal the collapse button at its right edge; it folds or unfolds
+  that node's descendants.
+- Drag the bottom edge of the map to change its height; the map scrolls when it does
+  not fit.
+- Drag the map background with the left mouse button to pan it.
+- The map keeps its scroll position when you jump between sessions.
 
-- `origin: 'side'` sessions are filtered out of the sidebar tree by `ui-workspace`,
-  so fork children appear only in this band.
-- Any other feature that creates side children (the experimental side-chat) would
-  share this tree; titles are the only discriminator.
-- The anchor rule sees user-message text only and has no Session identity, so the same
-  text in another Session links to the same child. Assistant replies have no
-  per-range hook.
-- Forks created before this version lived in `localStorage` and were not migrated.
-- The Quote row re-implements the shipped action because a keyed cell has exactly one
-  occupant; keep it in sync if the shipped activation or insertion behavior changes.
+**Archived sessions** are hidden from the map. Forked sessions appear in the sidebar
+like any other conversation, and the map follows the same titles you see there.
+
+## Options
+
+| Option | Default | Effect |
+|---|---|---|
+| `showCount` | off | Show how many descendants a collapsed node hides |
 
 ## 中文
 
-分叉图**存在 Host 侧**，不在浏览器里：分叉用 `ctx.sessions.fork({ origin: 'side' })`，
-Host 会在子会话上记录 `parentSession`，子会话的 durable 标题就是选中文本。横条从
-`SessionSummary.parentId` 重建这棵树，锚点规则用这些标题建索引。
+**用选中的文本分叉。** 在对话里选中一段文本，点气泡里的 **分叉**，会新建一个会话：
+标题就是选中的文本，输入框里已经预填了同一段文本，可以接着写；原对话里被选中的文字
+会变成一个链接，点击即可跳到分叉出来的会话。
 
-所以图能跨刷新、跨重启、跨设备（同一个 Harness），零模型调用、不改仓库。
-只有"待填入子会话的草稿"用 `localStorage`（瞬时状态）。
+**用导图看分支。** 对话上方固定显示一棵思维导图：当前会话是根节点，用本插件分叉出来
+的会话是子节点；点击节点即可切换会话，当前节点高亮显示。
 
-已知限制：`origin: 'side'` 的会话会被 `ui-workspace` 从侧栏过滤掉，分叉节点只在本横条里出现；
-实验性的 side-chat 若也创建 side 子会话，会和本树混在一起（只能靠标题区分）；
-锚点规则拿不到 sessionId，同文案会在别的会话误连；本版本之前建的分叉存在 localStorage，未迁移。
+**调整视图。**
+
+- 鼠标移到节点上，右侧会出现折叠按钮，点击可收起或展开它的子节点；
+- 拖动导图底边可以调整高度，内容放不下时导图会自动滚动；
+- 在导图空白处按住鼠标左键拖动可以平移；
+- 点击节点切换会话时，导图会保持当前的滚动位置。
+
+**归档的会话**会从导图中隐藏。分叉出来的会话和普通会话一样出现在侧栏里。
+
+**选项**：`showCount`（默认关闭）——折叠节点上显示被隐藏的后代数量。
