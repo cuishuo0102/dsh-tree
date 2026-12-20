@@ -2,7 +2,7 @@
 
 Fork a conversation from selected text and see all its branches as a mind map.
 
-![Fork graph above a conversation](docs/preview.webp)
+![Fork graph above a conversation](https://raw.githubusercontent.com/cuishuo0102/dsh-tree/main/docs/preview.webp)
 
 ## What it does
 
