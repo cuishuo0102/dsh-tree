@@ -1,5 +1,5 @@
 {
-  "name": "dsh-tree",
+  "name": "@cuishuo0102/dsh-tree",
   "version": "1.0.1",
   "type": "module",
   "description": "Fork a conversation from selected text and see all its branches as a mind map.",

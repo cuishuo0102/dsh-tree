@@ -1,5 +1,5 @@
 - insert:
     - id: fork-graph
-      name: 'dsh-tree'
+      name: '@cuishuo0102/dsh-tree'
       config:
         showCount: false
