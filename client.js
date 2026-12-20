@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@cuishuo0102/dsh-tree',
+  id: 'dsh-tree-plugin',
   factory(require) {
     const React = require('react')
     const h = React.createElement
