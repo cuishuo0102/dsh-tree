@@ -1,5 +1,5 @@
 - insert:
     - id: fork-graph
-      name: 'dsh-tree-plugin'
+      name: 'dsh-plugin-tree'
       config:
         showCount: false
